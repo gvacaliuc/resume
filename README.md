@@ -21,41 +21,37 @@ Much of this work can be understood as an engineering problem which takes
 ~100PB data and filters by ~1000x to the best representation available in
 10-100 trillion tokens (~200TB).
 
-The extent of our team's work was very broad and included building our own web
-crawler, finetuning LMs for use in visual / text extraction, optimizing our
-final data mixture, ingesting & indexing PBs of data, and absorbing all spare
-GPU compute available on our cluster.
+Our work spanned building a web crawler, finetuning LMs for visual / text
+extraction, optimizing the data mixture, ingesting & indexing PBs of data,
+and absorbing all spare GPU compute on our cluster.
 
 ### Included Health (Aug. '20 - May '25)
 
-I was part of a team of 3 engineers responsible for our data infrastructure.
-This included a spark-on-k8s based batch platform, a strongly typed document
-store with transactional eventing, and a nascent real-time data platform on top
-of kafka.  Outside of core data infrastructure work, I led a project to unify
-our model of "users" from 3 legacy systems into one and organized internal
-hackathons twice a year.
+I worked on a team of 3 engineers responsible for data infrastructure: a
+spark-on-k8s batch platform, a strongly typed document store with
+transactional eventing, and an early kafka-based real-time data platform.
+
+Outside of core data infrastructure work, I led a project to unify user
+models across 3 legacy systems and organized internal hackathons twice a year.
 
 ### Cruise (summer '19)
 
 I interned on the developer platform team and improved C++ build times.
 
-* collected all bazel profile data into BQ
-* basic looker / datastudio dashboards measuring build critical path and slowest packages
-* linter to identify template classes / functions which balloon # of concrete compilation targets
-* reduced build critical path by ~25%
+* reduced the build critical path by ~25%
+* collected all bazel profile data in bigquery
+* built dashboards tracking the critical path and slowest packages
+* built a linter to flag C++ templates that generate excessive compilation targets
 
 ### Two Sigma (summer '17/'18)
 
-I interned at TS for two summers.
-
-* first year (after freshman year of college)
-    * implemented some pandas data pipelines to calculate margin requirements
+* first year
+    * built pandas pipelines to calculate margin requirements
 * second year: https://youtu.be/rQd9Zd1ONOw
-    * goal: decrease incremental build times in huge monorepo
-        * result: only decreased variance.  in hindsight, i believe that we did not leverage directories as merkle trees correctly.
-    * implemented xattr support in internal fuse virtual filesystem
-    * exposed precomputed file digests via xattrs
-    * forked bazel to use file digests instead of transferring files for file hashes
+    * goal: reduce incremental build times in a large monorepo
+    * added xattr support to an internal fuse filesystem to expose precomputed file digests
+    * forked bazel to use those digests instead of transferring files for hashing
+    * result: only reduced variance of latency. in hindsight, i believe this was due to us not treating directories as merkle trees correctly.
 
 ### Oak Ridge National Laboratory (summer '14 - summer '16)
 
